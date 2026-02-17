@@ -1,0 +1,224 @@
+Voici la version finale, corrigée et optimisée de votre code. J'ai intégré le **logo**, l'**email**, les **partenariats (hôtels, agences, événements)** et assuré que toutes les **photos sont parfaitement centrées**.
+
+L'horloge magique possède désormais une bulle d'aide pour inciter au clic, et la section Vintage est sublime.
+
+### 💎 Code Final "Zéro Faute" - Riyad Auto Prestige
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIYAD AUTO PRESTIGE | Excellence & Héritage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700;900&family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --red: #C8102E; --gold: #B4975A; --blue: #002349; --light: #f9f9f9; }
+        body { font-family: 'Outfit', sans-serif; margin: 0; background: var(--light); color: var(--blue); overflow-x: hidden; scroll-behavior: smooth; }
+        
+        /* Navigation & Logo */
+        .top-bar { background: var(--red); color: white; text-align: center; padding: 10px; font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; }
+        nav { background: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 5px solid var(--red); position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .logo { font-family: 'Bodoni Moda', serif; font-size: 2rem; text-decoration: none; color: var(--blue); font-weight: 900; text-transform: uppercase; }
+        .logo span { color: var(--red); }
+        .contact-top { font-size: 0.9rem; font-weight: 700; color: var(--blue); text-decoration: none; }
+
+        /* Hero Modern */
+        .hero { height: 75vh; background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('vieux-chauffeur.jpg.png') center center/cover no-repeat; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: white; }
+        .hero h1 { font-family: 'Bodoni Moda', serif; font-size: clamp(2.5rem, 8vw, 5rem); margin: 0; text-shadow: 3px 3px 15px rgba(0,0,0,0.5); }
+        .hero p { font-size: clamp(1rem, 3vw, 1.4rem); color: var(--gold); font-weight: 700; letter-spacing: 5px; margin-top: 20px; }
+
+        /* Qui Sommes Nous */
+        .about { padding: 80px 8%; background: white; }
+        .about-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; align-items: center; }
+        .about-text h2 { font-family: 'Bodoni Moda'; font-size: 2.5rem; margin-bottom: 20px; color: var(--blue); }
+        .about-text p { font-size: 1.1rem; line-height: 1.8; color: #444; margin-bottom: 20px; }
+        .partners-tags { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 25px; }
+        .tag { background: var(--light); border-left: 4px solid var(--red); padding: 10px 20px; font-weight: 700; font-size: 0.9rem; box-shadow: 2px 2px 10px rgba(0,0,0,0.05); }
+
+        /* Grille de Produits */
+        section { padding: 80px 8%; }
+        .section-title { font-family: 'Bodoni Moda', serif; text-align: center; font-size: 3rem; margin-bottom: 50px; }
+        .section-title span { display: block; font-size: 0.9rem; color: var(--red); font-family: 'Outfit'; letter-spacing: 8px; text-transform: uppercase; margin-bottom: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: 0.4s; cursor: pointer; }
+        .card:hover { transform: translateY(-10px); }
+        .card img { width: 100%; height: 350px; object-fit: cover; object-position: center; }
+        .card-body { padding: 25px; text-align: center; }
+        .price { color: var(--red); font-weight: 800; font-size: 1.4rem; margin-top: 10px; display: block; }
+
+        /* --- PAGE VINTAGE --- */
+        #vintage-ui { display: none; background: #050505; color: var(--gold); }
+        .vintage-hero { height: 60vh; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('mercedes-vintage.jpg.jpg') center center/cover; display: flex; align-items: center; justify-content: center; text-align: center; }
+        .vintage-card { background: #111; border: 1px solid #222; }
+        .vintage-card h3 { color: var(--gold); }
+        .vintage-price { color: white; font-weight: 700; font-size: 1.3rem; }
+
+        /* Bouton Switch Horloge */
+        .switch-container { position: fixed; bottom: 30px; right: 30px; z-index: 9999; display: flex; flex-direction: column; align-items: center; }
+        .switch-label { background: var(--red); color: white; padding: 8px 15px; border-radius: 5px; font-size: 0.7rem; font-weight: 800; margin-bottom: 10px; animation: bounce 2s infinite; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .switch-label::after { content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid var(--red); }
+        .switch-btn { width: 80px; height: 80px; background: var(--gold); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; cursor: pointer; border: 4px solid white; box-shadow: 0 10px 25px rgba(0,0,0,0.3); transition: 0.3s; }
+        .switch-btn:hover { transform: scale(1.1) rotate(15deg); }
+
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-10px);} 60% {transform: translateY(-5px);} }
+
+        /* Footer */
+        footer { background: var(--blue); color: white; padding: 60px 5%; text-align: center; border-top: 5px solid var(--gold); }
+        .footer-logo { font-family: 'Bodoni Moda'; font-size: 2.5rem; margin-bottom: 10px; display: block; color: white; text-decoration: none; }
+        .footer-logo span { color: var(--gold); }
+        .btn-wa { background: #25d366; color: white; padding: 18px 35px; border-radius: 50px; text-decoration: none; font-weight: 700; display: inline-block; margin-top: 25px; transition: 0.3s; }
+        .btn-wa:hover { background: #1ebd57; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">Le prestige n'a pas d'âge, il a une adresse.</div>
+
+<nav>
+    <a href="#" class="logo">RIYAD AUTO <span>PRESTIGE</span></a>
+    <a href="mailto:riyadautoprestige@gmail.com" class="contact-top"><i class="fas fa-envelope"></i> riyadautoprestige@gmail.com</a>
+</nav>
+
+<div id="modern-ui">
+    <section class="hero">
+        <h1>L'ÉLITE AUTOMOBILE</h1>
+        <p>CONCIERGERIE & LOCATION DE LUXE</p>
+    </section>
+
+    <section class="about">
+        <div class="about-box">
+            <div class="about-text">
+                <h2><span>Héritage</span>QUI SOMMES NOUS ?</h2>
+                <p>Depuis notre établissement à <strong>Hay Riyad, Rabat</strong>, Riyad Auto Prestige redéfinit l'excellence de la mobilité au Maroc. Nous ne sommes pas simplement une agence de location, mais un partenaire stratégique dédié au luxe.</p>
+                <p>Nous collaborons étroitement avec les institutions les plus prestigieuses du Royaume :</p>
+                <div class="partners-tags">
+                    <div class="tag"><i class="fas fa-hotel"></i> HÔTELS DE LUXE & PALACES</div>
+                    <div class="tag"><i class="fas fa-plane-departure"></i> AGENCES DE VOYAGES</div>
+                    <div class="tag"><i class="fas fa-calendar-star"></i> ÉVÉNEMENTIEL VIP</div>
+                    <div class="tag"><i class="fas fa-crown"></i> DÉLÉGATIONS OFFICIELLES</div>
+                </div>
+            </div>
+            <img src="hero.jpg.jpeg" style="width:100%; max-height: 450px; object-fit: cover; border-radius:15px; box-shadow: 0 20px 40px rgba(0,0,0,0.15);">
+        </div>
+    </section>
+
+    <section style="background: white;">
+        <h2 class="section-title"><span>La Flotte</span>LUXE MODERNE</h2>
+        <div class="grid">
+            <div class="card" onclick="location.href='https://wa.me/212698824872'">
+                <img src="mustang.jpg.jpeg" alt="Mustang">
+                <div class="card-body"><h3>Ford Mustang GT V8</h3><span class="price">1200 DH / Jour</span></div>
+            </div>
+            <div class="card" onclick="location.href='https://wa.me/212698824872'">
+                <img src="bmw.jpg.jpeg" alt="BMW">
+                <div class="card-body"><h3>BMW M-Sport Luxe</h3><span class="price">900 DH / Jour</span></div>
+            </div>
+            <div class="card" onclick="location.href='https://wa.me/212698824872'">
+                <img src="skoda.jpg.jpeg" alt="Skoda">
+                <div class="card-body"><h3>Skoda Octavia 2024</h3><span class="price">500 DH / Jour</span></div>
+            </div>
+            <div class="card" onclick="location.href='https://wa.me/212698824872'">
+                <img src="camaro.jpg.jpeg" alt="Camaro">
+                <div class="card-body"><h3>Chevrolet Camaro ZL1</h3><span class="price">1300 DH / Jour</span></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div id="vintage-ui">
+    <div class="vintage-hero">
+        <div>
+            <h1 style="font-family:'Bodoni Moda'; font-size:4rem; margin:0; color:var(--gold);">LA COLLECTION VINTAGE</h1>
+            <p style="letter-spacing:10px; color:white;">L'ÂGE D'OR DE L'AUTOMOBILE</p>
+        </div>
+    </div>
+
+    <section>
+        <div class="grid">
+            <div class="card vintage-card" onclick="location.href='https://wa.me/212698824872'">
+                <img src="mercedes.jpg.jpg" alt="W140">
+                <div class="card-body"><h3>Mercedes S-Class W140</h3><p>L'icône absolue de la diplomatie.</p><span class="vintage-price">1500 DH</span></div>
+            </div>
+            <div class="card vintage-card" onclick="location.href='https://wa.me/212698824872'">
+                <img src="wedding-car.jpg.jpg" alt="Wedding">
+                <div class="card-body"><h3>Wedding Special Edition</h3><p>Pour des mariages légendaires.</p><span class="vintage-price">Sur Devis</span></div>
+            </div>
+            <div class="card vintage-card" onclick="location.href='https://wa.me/212698824872'">
+                <img src="mercedes-v8.jpg.jpg" alt="V8">
+                <div class="card-body"><h3>Mercedes V8 Classic</h3><p>La puissance brute d'autrefois.</p><span class="vintage-price">Exclusif</span></div>
+            </div>
+            <div class="card vintage-card" onclick="location.href='https://wa.me/212698824872'">
+                <img src="mercedes-vintage.jpg.jpg" alt="Vintage">
+                <div class="card-body"><h3>Mercedes Héritage</h3><p>Le prestige intemporel.</p><span class="vintage-price">Prestige</span></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="switch-container">
+    <div class="switch-label">VOYAGER DANS LE TEMPS</div>
+    <div class="switch-btn" onclick="toggleUniverse()" title="Changer d'époque">
+        <i class="fas fa-history"></i>
+    </div>
+</div>
+
+<footer>
+    <a href="#" class="footer-logo">RIYAD AUTO <span>PRESTIGE</span></a>
+    <p><i class="fas fa-map-marker-alt" style="color:var(--gold)"></i> Avenue Al Nakhil, Hay Riyad, Rabat, Maroc</p>
+    <p><i class="fas fa-envelope" style="color:var(--gold)"></i> riyadautoprestige@gmail.com</p>
+    <a href="https://wa.me/212698824872" class="btn-wa"><i class="fab fa-whatsapp"></i> RÉSERVER MAINTENANT</a>
+    <p style="margin-top:40px; opacity:0.4; font-size:0.8rem;">© 2026 RIYAD AUTO PRESTIGE. L'EXCELLENCE À CHAQUE KILOMÈTRE.</p>
+</footer>
+
+<div id="yt-player" style="display:none;"></div>
+
+<script>
+    let isVintage = false;
+    let player;
+
+    // Chargement de l'API YouTube
+    var tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    var firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('yt-player', {
+            height: '0',
+            width: '0',
+            videoId: 'tJg82oRg8GU', // Musique Jazz/Vintage
+            playerVars: { 'autoplay': 0, 'loop': 1, 'playlist': 'tJg82oRg8GU' }
+        });
+    }
+
+    function toggleUniverse() {
+        const modern = document.getElementById('modern-ui');
+        const vintage = document.getElementById('vintage-ui');
+        const btn = document.querySelector('.switch-btn');
+        const label = document.querySelector('.switch-label');
+
+        if (!isVintage) {
+            modern.style.display = 'none';
+            vintage.style.display = 'block';
+            btn.style.background = 'var(--red)';
+            label.innerHTML = "RETOURS AU PRÉSENT";
+            if(player) player.playVideo();
+            isVintage = true;
+        } else {
+            modern.style.display = 'block';
+            vintage.style.display = 'none';
+            btn.style.background = 'var(--gold)';
+            label.innerHTML = "VOYAGER DANS LE TEMPS";
+            if(player) player.pauseVideo();
+            isVintage = false;
+        }
+        window.scrollTo(0, 0);
+    }
+</script>
+
+</body>
+</html>
+
+```
